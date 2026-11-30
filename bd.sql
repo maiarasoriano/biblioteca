@@ -1,8 +1,8 @@
 -- Criar banco de dados com nome modificado
-CREATE DATABASE sistema_musical_v2;
+CREATE DATABASE biblioteca_virtual;
 
 -- Usar o banco de dados
-USE sistema_musical_v2;
+USE biblioteca_virtual;
 
 -- Criar tabela de usuários
 CREATE TABLE usuarios (
@@ -15,20 +15,19 @@ CREATE TABLE usuarios (
 CREATE TABLE autores (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    genero VARCHAR(50),
+    genero_literario VARCHAR(50),
     pais VARCHAR(50),
     imagem VARCHAR(255)
 );
 
--- Criar tabela de livros
-CREATE TABLE musicas (
+-- Criar tabela de livros (modificada para incluir link de fora e remover campos)
+CREATE TABLE livros (
     id INT AUTO_INCREMENT PRIMARY KEY,
     autores_id INT,
     titulo VARCHAR(100) NOT NULL,
+    colecao VARCHAR(100),
     genero VARCHAR(50),
+    link VARCHAR(255), -- Novo campo para link externo
     imagem_capa VARCHAR(255),
-    FOREIGN KEY (autores.id_id) REFERENCES autores(id)
+    FOREIGN KEY (autores_id) REFERENCES autores(id)
 );
-
--- Inserir usuário padrão "admin" e senha "123"
-INSERT INTO usuarios (usuario, senha) VALUES ('admin', '$2y$12$zw1c2aDgt4HHnAzXc3g3dOV6Mn96Dm2UaSIketIhYe1xmtuaJG6qa');
