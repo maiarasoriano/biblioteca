@@ -1,32 +1,37 @@
 /* =============================================
-   SISTEMA MUSICAL — Folha de Estilos Principal
-   =============================================
-   Este arquivo cresce ao longo do roteiro. A cada
-   etapa acrescentamos só o CSS da tela que acabamos
-   de construir. As seções abaixo (variáveis, reset,
-   layout) são a base que toda tela do sistema usa.
-============================================= */
+   BIBLIOTECA VIRTUAL — Folha de Estilos Principal
+   ============================================= */
 
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap');
 
 /* -----------------------------------------------
    1. VARIÁVEIS E RESET
 ----------------------------------------------- */
 :root {
-    --primary:     #2c3e50;
-    --blue:        #3498db;
-    --blue-dark:   #2980b9;
-    --green:       #27ae60;
-    --red:         #e74c3c;
-    --red-dark:    #c0392b;
-    --bg:          #f0f2f5;
-    --surface:     #ffffff;
-    --border:      #dde1e7;
-    --text:        #2c3e50;
-    --text-muted:  #6c757d;
-    --shadow-sm:   0 1px 3px rgba(0,0,0,.08);
-    --shadow-md:   0 4px 12px rgba(0,0,0,.10);
-    --radius:      8px;
-    --font:        'Segoe UI', system-ui, -apple-system, sans-serif;
+    --green-header:     #234832;
+    --green-dark-panel: #183a24;
+    --green-teal-panel: #1f6b56;
+    --green-btn:        #0c5633;
+    --green-btn-hover:  #083d24;
+    --green-login-btn:  #147a2e;
+    --green-sage:       #9ab68e;
+    --green-sage-light: #e2f3e4;
+    --beige-bg:         #efe9ce;
+    --yellow-card:      #f4f7be;
+    --peach-banner:     #f5dec1;
+    --pink-btn:         #f8d3d6;
+    --pink-btn-hover:   #f2bfc3;
+    --pink-profile:     #eaa2cc;
+    --action-edit:      #67ea80;
+    --action-obras:     #e0f4f7;
+    --action-delete:    #eeb8b8;
+    --text-dark:        #111a14;
+    --text-muted:       #4f5d53;
+    --border-subtle:    #7a786b;
+    --shadow-card:      0 4px 10px rgba(0, 0, 0, 0.16);
+    --font-serif:       'Lora', Georgia, serif;
+    --font-display:     'Cinzel Decorative', 'Lora', serif;
+    --font-sans:        'Nunito', 'Segoe UI', system-ui, sans-serif;
 }
 
 *, *::before, *::after {
@@ -36,551 +41,749 @@
 }
 
 body {
-    font-family: var(--font);
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    background-color: var(--beige-bg);
+    color: var(--text-dark);
+    line-height: 1.5;
     min-height: 100vh;
 }
 
-
 /* -----------------------------------------------
-   2. FORMULÁRIOS (base — todas as telas com <form>
-      vão reaproveitar estas regras)
+   2. BARRA SUPERIOR (NAVBAR)
 ----------------------------------------------- */
-form {
-    background: var(--surface);
-    padding: 2rem;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    margin-bottom: 2rem;
+.navbar {
+    background-color: var(--green-header);
+    height: 76px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
-.form-group {
-    margin-bottom: 1.25rem;
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #e4ecba;
 }
 
-label {
-    display: block;
-    margin-bottom: .4rem;
-    font-size: .9rem;
-    font-weight: 600;
-    color: var(--primary);
+.brand-icon {
+    font-size: 2.2rem;
+    line-height: 1;
 }
 
-input[type="text"],
-input[type="password"],
-textarea,
-select {
-    width: 100%;
-    padding: .65rem .85rem;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
-    font-size: .95rem;
-    font-family: var(--font);
-    color: var(--text);
-    background: var(--surface);
-    transition: border-color .2s, box-shadow .2s;
+.brand-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #e4ecba;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
-    outline: none;
-    border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(52,152,219,.15);
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
 }
 
+.btn-voltar {
+    background-color: var(--pink-btn);
+    color: #111;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 24px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, transform 0.15s;
+}
 
-/* -----------------------------------------------
-   3. BOTÕES (por enquanto só o botão primário —
-      os outros botões (.btn-edit, .btn-delete...)
-      entram no seletor abaixo quando aparecerem
-      nas próximas telas)
------------------------------------------------ */
-.btn-primary,
-.btn-edit,
-.btn-delete,
-.btn-music,
-.btn-back,
-.btn-youtube {
+.btn-voltar:hover {
+    background-color: var(--pink-btn-hover);
+    transform: translateY(-1px);
+}
+
+.btn-sair-pill {
+    background-color: #e5b3b3;
+    color: #111;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 6px 18px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-sair-pill:hover {
+    background-color: #d89b9b;
+}
+
+.profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--pink-profile);
+    border: 1.5px solid #111;
+    color: #111;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .35rem;
-    padding: .55rem 1.1rem;
-    border: none;
-    border-radius: 6px;
-    font-size: .875rem;
-    font-weight: 600;
-    font-family: var(--font);
-    cursor: pointer;
     text-decoration: none;
-    white-space: nowrap;
-    transition: background-color .2s, transform .15s, box-shadow .2s;
-    line-height: 1.4;
+    font-size: 1.1rem;
+    transition: transform 0.15s;
 }
 
-.btn-primary {
-    padding: .65rem 1.4rem;
-    font-size: .95rem;
-    background: var(--blue);
-    color: #fff;
+.profile-icon:hover {
+    transform: scale(1.06);
 }
-.btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
-
-.btn-back        { background: var(--primary); color: #fff; }
-.btn-back:hover  { background: #1a252f; }
-
-/* E acrescente as cores específicas de cada botão novo: */
-.btn-edit           { background: var(--blue);  color: #fff; }
-.btn-edit:hover      { background: var(--blue-dark); }
-.btn-delete         { background: var(--red);   color: #fff; }
-.btn-delete:hover    { background: var(--red-dark); }
-.btn-music          { background: var(--green); color: #fff; }
-.btn-music:hover     { background: #219a52; }
-.btn-youtube        { background: #ff0000; color: #fff; }
-.btn-youtube:hover  { background: #cc0000; }
-
 
 /* -----------------------------------------------
-   4. COMPONENTES DE MENSAGEM (login já usa a dica
-      de credenciais; a estrutura .message genérica
-      será usada por outras telas na Fase 2)
+   3. MENSAGENS DE FEEDBACK
 ----------------------------------------------- */
 .message {
     display: flex;
     align-items: center;
-    gap: .6rem;
-    padding: .85rem 1.1rem;
-    border-radius: 6px;
+    gap: 0.6rem;
+    padding: 0.85rem 1.2rem;
+    border-radius: 10px;
     margin-bottom: 1.25rem;
-    font-size: .95rem;
-    font-weight: 500;
+    font-size: 0.95rem;
+    font-weight: 700;
 }
 
-.message.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-.message.error   { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
+.message.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #b8dfca;
 }
 
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f1b9be;
+}
 
 /* -----------------------------------------------
-   5. TELA DE LOGIN (específico desta tela)
+   4. TELA DE LOGIN (login.php)
 ----------------------------------------------- */
-.login-page {
+.login-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--green-dark-panel);
+}
+
+.login-top-strip {
+    height: 56px;
+    background-color: #13311e;
+    width: 100%;
+}
+
+.login-split-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: calc(100vh - 56px);
+}
+
+.login-left-panel {
+    background-color: var(--green-dark-panel);
+    background-image: radial-gradient(circle at 20% 25%, rgba(238, 242, 184, 0.05) 0%, transparent 45%),
+                      radial-gradient(circle at 80% 75%, rgba(238, 242, 184, 0.05) 0%, transparent 45%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.login-brand-box {
+    max-width: 420px;
+}
+
+.login-book-svg {
+    width: 165px;
+    height: auto;
+    margin: 0 auto 1.25rem;
+    display: block;
+}
+
+.login-hero-title {
+    font-family: var(--font-display);
+    font-size: 2.35rem;
+    color: #eef2b8;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.login-hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.65rem;
+    color: #b4d19c;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.login-right-panel {
+    background-color: var(--green-teal-panel);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    gap: 2.2rem;
+}
+
+.login-form-card {
+    background-color: var(--yellow-card);
+    width: 100%;
+    max-width: 410px;
+    padding: 2.5rem 2.75rem;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+.login-card-title {
+    font-family: var(--font-sans);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    margin-bottom: 2.2rem;
+}
+
+.login-form-card .form-group {
+    margin-bottom: 1.35rem;
+}
+
+.login-form-card label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.35rem;
+}
+
+.login-form-card input[type="text"],
+.login-form-card input[type="password"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #b5b89a;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: #111;
+}
+
+.login-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+}
+
+.btn-login-entrar {
+    background-color: var(--green-login-btn);
+    color: #ffffff;
+    border: none;
+    border-radius: 22px;
+    padding: 11px 64px;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-login-entrar:hover {
+    background-color: #0f6124;
+    transform: translateY(-1px);
+}
+
+.login-test-banner {
+    background-color: var(--peach-banner);
+    width: 100%;
+    max-width: 410px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.test-badge-icon {
+    font-size: 1.85rem;
+    line-height: 1;
+}
+
+.test-badge-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.88rem;
+    color: #111;
+    line-height: 1.3;
+}
+
+.test-badge-text small {
+    font-size: 0.82rem;
+    color: #222;
+}
+
+/* -----------------------------------------------
+   5. TELA DE MENU PRINCIPAL (menu.php)
+----------------------------------------------- */
+.menu-wrapper {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 3.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background-color: var(--yellow-card);
+    border-radius: 12px;
+    padding: 2.2rem 1.5rem 1.8rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-number {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #0f1611;
+    line-height: 1.1;
+    margin-bottom: 0.45rem;
+}
+
+.stat-label {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111;
+}
+
+.menu-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem;
+}
+
+.nav-card {
+    background-color: var(--green-sage);
+    border-radius: 14px;
+    padding: 2rem 1.5rem 2.25rem;
+    text-align: center;
+    text-decoration: none;
+    color: #0e1711;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 295px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.nav-card-icon {
+    width: 115px;
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.nav-card-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.nav-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0f1611;
+}
+
+/* -----------------------------------------------
+   6. PÁGINAS INTERNAS (Autores, Livros, Biblioteca)
+----------------------------------------------- */
+.main-wrapper {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+}
+
+.section-titles {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.center-header {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background: var(--bg);
-    padding: 1rem;
+    margin-bottom: 0.75rem;
 }
 
-.login-card {
-    background: var(--surface);
-    padding: 2.5rem 2rem;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    width: 100%;
-    max-width: 400px;
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 2.55rem;
+    font-weight: 600;
+    color: #0f1611;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.login-card form {
-    background: none;
-    box-shadow: none;
-    padding: 0;
-    margin: 0;
+.title-emoji {
+    font-size: 2.3rem;
 }
 
-.login-header {
-    text-align: center;
+.divider-line {
+    border: none;
+    border-top: 1.5px solid var(--border-subtle);
     margin-bottom: 1.75rem;
 }
 
-.login-header h1 {
-    font-size: 1.6rem;
-    color: var(--primary);
-    margin-bottom: .25rem;
-}
-
-.login-header p {
-    color: var(--text-muted);
-    font-size: .9rem;
-}
-
-.login-card .btn-primary {
-    width: 100%;
-    margin-top: .25rem;
-}
-
-.login-hint {
-    margin-top: 1.25rem;
-    padding: .75rem 1rem;
-    background: var(--bg);
-    border-radius: 6px;
-    text-align: center;
-    font-size: .82rem;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-}
-
-.login-hint code {
-    background: #e9ecef;
-    padding: .1rem .35rem;
-    border-radius: 3px;
-    font-size: .8rem;
-}
-
-/* -----------------------------------------------
-   6. LAYOUT BASE (container usado por todas as
-      telas a partir de agora, exceto o login)
------------------------------------------------ */
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 24px 32px;
-}
-
-
-/* -----------------------------------------------
-   7. MENU PRINCIPAL (específico desta tela)
------------------------------------------------ */
-.topbar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 2rem;
-}
-
-.page-header {
-    text-align: center;
-    margin-bottom: 2.5rem;
-}
-
-.page-header h1 {
-    font-size: 2rem;
-    color: var(--primary);
-    margin-bottom: .35rem;
-}
-
-.page-header p { color: var(--text-muted); font-size: 1rem; }
-
-.menu-grid {
+.split-layout {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    max-width: 900px;
-    margin: 0 auto;
+    grid-template-columns: 380px 1fr;
+    gap: 2.5rem;
+    align-items: start;
 }
 
-.menu-card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
-    transition: transform .2s, box-shadow .2s;
-    border: 1px solid var(--border);
+/* Card Verde do Formulário / Filtro */
+.form-card {
+    background-color: var(--green-sage);
+    border-radius: 16px;
+    padding: 1.75rem 1.85rem;
+    box-shadow: var(--shadow-card);
 }
 
-.menu-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0,0,0,.13);
+.form-card .form-group {
+    margin-bottom: 1.15rem;
 }
 
-.menu-card a {
+.form-card label {
     display: block;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    text-decoration: none;
-    color: var(--text);
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f1611;
+    margin-bottom: 0.45rem;
 }
 
-.menu-card-icon  { font-size: 2.2rem; margin-bottom: .75rem; }
-.menu-card-title { font-size: 1.05rem; font-weight: 600; color: var(--primary); margin-bottom: .35rem; }
-.menu-card-desc  { font-size: .85rem; color: var(--text-muted); }
-
-/* -----------------------------------------------
-   8. TIPOGRAFIA (h2/h3 aparecem a partir desta tela)
------------------------------------------------ */
-h2 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--primary);
-    margin-bottom: 1.5rem;
-    padding-bottom: .75rem;
-    border-bottom: 2px solid var(--border);
-}
-
-h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--primary);
-    margin: 2rem 0 1rem;
-}
-
-
-/* -----------------------------------------------
-   9. CABEÇALHO DE PÁGINA COM AÇÕES
------------------------------------------------ */
-.page-header-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: .75rem;
-    border-bottom: 2px solid var(--border);
-    flex-wrap: wrap;
-}
-
-.page-header-bar h2 {
-    margin: 0;
-    padding: 0;
+.form-card input[type="text"],
+.form-card input[type="url"],
+.form-card select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
     border: none;
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--primary);
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: #111;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
-.page-header-bar .header-actions {
-    display: flex;
-    gap: .6rem;
-    flex-wrap: wrap;
-    align-items: center;
+.form-card input:focus,
+.form-card select:focus {
+    outline: 2px solid var(--green-btn);
 }
 
+.file-input-wrapper {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
 
-/* -----------------------------------------------
-   10. FORMULÁRIO EM GRADE (2 colunas)
------------------------------------------------ */
-input[type="number"],
-input[type="url"],
-input[type="date"] {
+.file-input-wrapper input[type="file"] {
     width: 100%;
-    padding: .65rem .85rem;
-    border: 1.5px solid var(--border);
-    border-radius: 6px;
-    font-size: .95rem;
-    font-family: var(--font);
-    color: var(--text);
-    background: var(--surface);
-    transition: border-color .2s, box-shadow .2s;
-}
-
-input[type="file"] {
-    width: 100%;
-    padding: .5rem;
-    border: 1.5px dashed var(--border);
-    border-radius: 6px;
-    font-size: .9rem;
-    color: var(--text-muted);
+    font-size: 0.82rem;
+    color: #555;
     cursor: pointer;
 }
 
-small {
+.help-text {
     display: block;
-    margin-top: .3rem;
-    font-size: .8rem;
-    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #111;
+    margin-top: 0.45rem;
 }
 
-/* Grid de 2 colunas para formulários */
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 2rem;
-}
-
-/* Campo que ocupa as 2 colunas inteiras (usado na Etapa 8, para a letra da música) */
-.form-grid .form-group.full {
-    grid-column: 1 / -1;
-}
-
-/* Grupo de botões abaixo do form */
-.form-actions {
-    display: flex;
-    gap: .75rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: .5rem;
-    grid-column: 1 / -1;
-}
-
-/* Imagem atual (será usada na Fase 2, ao editar um artista/música com foto já salva) */
 .current-image {
     display: flex;
     align-items: center;
-    gap: .75rem;
-    margin-top: .75rem;
-    padding: .75rem;
-    background: var(--bg);
-    border-radius: 6px;
+    gap: 10px;
+    margin-top: 0.65rem;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 6px 10px;
+    border-radius: 8px;
 }
 
 .current-image img {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
     object-fit: cover;
     border-radius: 6px;
-    flex-shrink: 0;
 }
 
-.current-image small {
-    margin: 0;
-    color: var(--text-muted);
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 1.25rem;
+}
+
+.btn-submit {
+    background-color: var(--green-btn);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 34px;
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-submit:hover {
+    background-color: var(--green-btn-hover);
+    transform: translateY(-1px);
+}
+
+.btn-cancel {
+    background-color: var(--pink-btn);
+    color: #111;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 11px 20px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel:hover {
+    background-color: var(--pink-btn-hover);
 }
 
 /* -----------------------------------------------
-   11. TABELAS
+   7. CARD DA TABELA DE LISTAGEM
 ----------------------------------------------- */
-.table-container {
-    background: var(--surface);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+.table-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
     overflow: hidden;
-    margin-bottom: 1.5rem;
+}
+
+.table-scroll {
+    max-height: 430px;
+    overflow-x: auto;
+    overflow-y: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
+    text-align: center;
 }
 
-th, td {
-    padding: 12px 16px;
-    text-align: left;
-    vertical-align: middle;
-    border-bottom: 1px solid var(--border);
-}
-
-th {
-    background: var(--primary);
-    color: #fff;
-    font-size: .82rem;
-    font-weight: 600;
-    letter-spacing: .04em;
+thead th {
+    background-color: var(--green-sage);
+    color: #0f1611;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
     text-transform: uppercase;
+    padding: 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
     white-space: nowrap;
 }
 
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:hover { background: #f8fafc; }
+tbody tr {
+    border-bottom: 1px solid #2c2c2c;
+}
 
-.col-foto,
-.col-capa    { width: 90px;  white-space: nowrap; }
-.col-youtube { width: 110px; white-space: nowrap; }
-.col-acoes   { white-space: nowrap; }
+tbody tr:last-child {
+    border-bottom: none;
+}
 
-.action-buttons {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    flex-wrap: nowrap;
+tbody tr:hover {
+    background-color: #fafcf9;
+}
+
+tbody td {
+    padding: 14px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1a211c;
+    vertical-align: middle;
 }
 
 .table-thumbnail {
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 64px;
     object-fit: cover;
-    border-radius: 6px;
-    display: block;
+    border-radius: 12px;
+    border: 1px solid #6b7c6e;
+    display: inline-block;
 }
 
 .no-image {
-    width: 60px;
-    height: 60px;
-    background: var(--bg);
-    border: 1.5px dashed var(--border);
-    border-radius: 6px;
-    display: flex;
+    width: 56px;
+    height: 64px;
+    background-color: var(--green-sage-light);
+    border: 1px solid #485e4c;
+    border-radius: 14px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: .7rem;
-    color: var(--text-muted);
-    text-align: center;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #1b2a1e;
     line-height: 1.2;
-}
-
-td.empty-cell {
     text-align: center;
+}
+
+.empty-cell {
+    padding: 2.5rem 1rem;
     color: var(--text-muted);
-    padding: 2rem;
-    font-size: .95rem;
+    font-size: 0.95rem;
 }
 
-/* -----------------------------------------------
-   14. FILTROS
------------------------------------------------ */
-.filters {
-    background: var(--surface);
-    padding: 1.25rem 1.5rem;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--border);
-}
-
-.filter-group {
+/* Botões de Ação Empilhados (Editar, Obras, Excluir) */
+.action-buttons-stack {
     display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1rem;
-}
-
-.filter-item {
-    flex: 1;
-    min-width: 180px;
-}
-
-.filter-item label {
-    font-size: .82rem;
-}
-
-.filter-actions {
-    display: flex;
-    gap: .75rem;
+    flex-direction: column;
     align-items: center;
+    gap: 5px;
 }
 
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #111;
+    border-radius: 12px;
+    padding: 4px 12px;
+    min-width: 68px;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-action:hover {
+    opacity: 0.88;
+    transform: scale(1.03);
+}
+
+.btn-edit {
+    background-color: var(--action-edit);
+}
+
+.btn-obras {
+    background-color: var(--action-obras);
+}
+
+.btn-delete {
+    background-color: var(--action-delete);
+    min-width: 34px;
+    padding: 4px 10px;
+}
+
+/* Botões de Link Externo */
+.btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background-color: #d6f3dc;
+    color: #0c5633;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 12px;
+}
+
+.btn-link-circle {
+    width: 40px;
+    height: 36px;
+    border-radius: 14px;
+    background-color: #ccf3d2;
+    color: #2f6e44;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: transform 0.15s, background-color 0.2s;
+}
+
+.btn-link-circle:hover {
+    background-color: #b4ebc0;
+    transform: scale(1.06);
+}
 
 /* -----------------------------------------------
-   15. UTILITÁRIOS
+   8. RESPONSIVIDADE
 ----------------------------------------------- */
-.text-center { text-align: center; }
-.text-muted  { color: var(--text-muted); font-size: .9rem; }
-
-.mt-1 { margin-top: .5rem; }
-.mt-2 { margin-top: 1rem; }
-.mt-3 { margin-top: 1.5rem; }
-.mb-1 { margin-bottom: .5rem; }
-.mb-2 { margin-bottom: 1rem; }
-.mb-3 { margin-bottom: 1.5rem; }
-
-
-/* -----------------------------------------------
-   16. RESPONSIVIDADE (ajusta todas as telas juntas,
-       agora que todas já existem)
------------------------------------------------ */
-@media (max-width: 768px) {
-    .container { padding: 16px; }
-    h2 { font-size: 1.4rem; }
-    form { padding: 1.25rem; }
-    .form-grid { grid-template-columns: 1fr; }
-    .filter-group   { flex-direction: column; gap: .75rem; }
-    .filter-item    { min-width: 100%; }
-    .table-container { overflow-x: auto; }
-    table            { min-width: 560px; }
-    th, td { padding: 10px 12px; font-size: .85rem; }
-    .table-thumbnail,
-    .no-image { width: 48px; height: 48px; }
-    .col-foto, .col-capa { width: 68px; }
-    .action-buttons { flex-wrap: wrap; gap: 4px; }
-    .btn-edit, .btn-delete, .btn-music, .btn-youtube {
-        padding: .4rem .7rem;
-        font-size: .78rem;
+@media (max-width: 960px) {
+    .login-split-container {
+        grid-template-columns: 1fr;
     }
-    .menu-grid { grid-template-columns: 1fr; }
-}
 
+    .section-titles,
+    .split-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid,
+    .menu-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

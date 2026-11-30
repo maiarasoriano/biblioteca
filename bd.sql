@@ -11,8 +11,8 @@ CREATE TABLE usuarios (
     senha VARCHAR(255) NOT NULL
 );
 
--- Criar tabela de artistas (removido biografia, email e website)
-CREATE TABLE artistas (
+-- Criar tabela de autores (removido biografia, email e website)
+CREATE TABLE autores (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     genero VARCHAR(50),
@@ -20,17 +20,14 @@ CREATE TABLE artistas (
     imagem VARCHAR(255)
 );
 
--- Criar tabela de músicas (modificada para incluir link do YouTube e remover campos)
+-- Criar tabela de livros
 CREATE TABLE musicas (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    artista_id INT,
+    autores_id INT,
     titulo VARCHAR(100) NOT NULL,
-    album VARCHAR(100),
     genero VARCHAR(50),
-    youtube_link VARCHAR(255), -- Novo campo para link do YouTube
-    letra TEXT,
     imagem_capa VARCHAR(255),
-    FOREIGN KEY (artista_id) REFERENCES artistas(id)
+    FOREIGN KEY (autores.id_id) REFERENCES autores(id)
 );
 
 -- Inserir usuário padrão "admin" e senha "123"
